@@ -1,0 +1,74 @@
+{
+  "_index": "wazuh-alerts-4.x-2026.07.21",
+  "_id": "unFAgp8BQvX0-v_RIMtK",
+  "_score": null,
+  "_source": {
+    "predecoder": {
+      "hostname": "ubuntu-target",
+      "program_name": "sshd-session",
+      "timestamp": "Jul 21 01:17:45"
+    },
+    "input": {
+      "type": "log"
+    },
+    "agent": {
+      "ip": "192.168.220.20",
+      "name": "ubuntu-target",
+      "id": "002"
+    },
+    "previous_output": "Jul 21 01:17:42 ubuntu-target sshd-session[2609]: Failed password for labuser from 192.168.220.10 port 32832 ssh2\nJul 21 01:17:42 ubuntu-target sshd-session[2609]: Failed password for labuser from 192.168.220.10 port 32832 ssh2\nJul 21 01:17:39 ubuntu-target sshd-session[2609]: Failed password for labuser from 192.168.220.10 port 32832 ssh2\nJul 21 01:17:39 ubuntu-target sshd-session[2609]: Failed password for labuser from 192.168.220.10 port 32832 ssh2",
+    "data": {
+      "srcip": "192.168.220.10",
+      "dstuser": "labuser",
+      "srcport": "32832"
+    },
+    "manager": {
+      "name": "wazuh.manager"
+    },
+    "rule": {
+      "firedtimes": 2,
+      "mail": false,
+      "level": 10,
+      "description": "Detection Lab: SSH brute force against Linux host",
+      "groups": [
+        "detection_lab",
+        "linux",
+        "sshd",
+        "authentication",
+        "detection_lab_ssh_bruteforce",
+        "credential_access"
+      ],
+      "mitre": {
+        "technique": [
+          "Brute Force",
+          "Password Guessing"
+        ],
+        "id": [
+          "T1110",
+          "T1110.001"
+        ],
+        "tactic": [
+          "Credential Access"
+        ]
+      },
+      "id": "100101",
+      "frequency": 5
+    },
+    "location": "journald",
+    "decoder": {
+      "parent": "sshd",
+      "name": "sshd"
+    },
+    "id": "1784596666.30645",
+    "full_log": "Jul 21 01:17:45 ubuntu-target sshd-session[2609]: Failed password for labuser from 192.168.220.10 port 32832 ssh2",
+    "timestamp": "2026-07-21T01:17:46.640+0000"
+  },
+  "fields": {
+    "timestamp": [
+      "2026-07-21T01:17:46.640Z"
+    ]
+  },
+  "sort": [
+    1784596666640
+  ]
+}

@@ -1,0 +1,68 @@
+title: Single SSH Authentication Failure
+id: c7fe7a76-c5d0-4a72-a257-92f58f2b8225
+name: ssh_auth_failure
+status: experimental
+description: Detects one failed SSH authentication event for use by the brute-force correlation.
+author: Aleky
+date: 2026-07-13
+modified: 2026-07-22
+references:
+  - https://attack.mitre.org/techniques/T1110/
+  - https://attack.mitre.org/techniques/T1110/001/
+logsource:
+  product: linux
+  service: sshd
+detection:
+  selection_failed_password:
+    message|contains: 'Failed password'
+  selection_invalid_user:
+    message|contains: 'Invalid user'
+  selection_auth_failure:
+    message|contains: 'authentication failure'
+  filter_lab_noise:
+    source.ip:
+      - '127.0.0.1'
+      - '::1'
+  condition: (selection_failed_password or selection_invalid_user or selection_auth_failure) and not filter_lab_noise
+fields:
+  - '@timestamp'
+  - host.name
+  - user.name
+  - source.ip
+  - source.port
+  - process.name
+  - message
+falsepositives:
+  - A legitimate user mistyping a password.
+level: low
+tags:
+  - attack.credential-access
+  - attack.t1110
+  - attack.t1110.001
+---
+title: SSH Brute Force Against Linux Host
+id: 4fd0b4c2-4f88-4ad0-97cc-1ee115e6c785
+name: ssh_bruteforce_threshold
+status: experimental
+description: Detects five or more failed SSH authentication events from one source IP within one minute.
+author: Aleky
+date: 2026-07-13
+modified: 2026-07-22
+correlation:
+  type: event_count
+  rules:
+    - ssh_auth_failure
+  group-by:
+    - source.ip
+  timespan: 1m
+  condition:
+    gte: 5
+falsepositives:
+  - A legitimate user repeatedly mistyping a password.
+  - An administrator testing SSH access.
+  - A script or service using stale credentials.
+level: medium
+tags:
+  - attack.credential-access
+  - attack.t1110
+  - attack.t1110.001

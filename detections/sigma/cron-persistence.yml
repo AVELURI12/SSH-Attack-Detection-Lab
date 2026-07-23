@@ -1,0 +1,54 @@
+title: Linux Cron Persistence Modification
+id: 3c58d74a-b3f6-4faa-bf33-219ae03aa387
+status: experimental
+description: Detects crontab replacement events or file changes in common Linux cron scheduling paths.
+author: Aleky
+date: 2026-07-13
+modified: 2026-07-22
+references:
+  - https://attack.mitre.org/techniques/T1053/
+  - https://attack.mitre.org/techniques/T1053/003/
+logsource:
+  product: linux
+detection:
+  selection_crontab_replace:
+    process.name: 'crontab'
+    message|contains: ' REPLACE '
+  selection_cron_paths:
+    file.path|contains:
+      - '/etc/crontab'
+      - '/etc/cron.d/'
+      - '/etc/cron.daily/'
+      - '/etc/cron.hourly/'
+      - '/etc/cron.weekly/'
+      - '/etc/cron.monthly/'
+      - '/var/spool/cron/'
+      - '/var/spool/cron/crontabs/'
+  selection_file_events:
+    event.action:
+      - 'created'
+      - 'modified'
+      - 'deleted'
+      - 'attribute_modified'
+  selection_audit_write:
+    auditd.summary.object.type: 'file'
+  condition: selection_crontab_replace or (selection_cron_paths and (selection_file_events or selection_audit_write))
+fields:
+  - '@timestamp'
+  - host.name
+  - user.name
+  - file.path
+  - event.action
+  - process.name
+  - process.command_line
+  - message
+  - auditd.summary.actor.primary
+falsepositives:
+  - Administrator-created scheduled jobs.
+  - Configuration-management tools updating approved cron entries.
+  - Package installation or maintenance modifying cron files.
+level: high
+tags:
+  - attack.persistence
+  - attack.t1053
+  - attack.t1053.003

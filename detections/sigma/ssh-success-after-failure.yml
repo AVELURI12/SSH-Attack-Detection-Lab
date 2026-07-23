@@ -1,0 +1,81 @@
+title: Repeated SSH Authentication Failures
+id: c17354bc-af03-4a55-84a2-eb54b36b4478
+name: ssh_failure_threshold
+status: experimental
+description: Detects three or more SSH authentication failures from one source IP within five minutes.
+author: Aleky
+date: 2026-07-13
+modified: 2026-07-22
+correlation:
+  type: event_count
+  rules:
+    - ssh_auth_failure
+  group-by:
+    - source.ip
+  timespan: 5m
+  condition:
+    gte: 3
+level: medium
+tags:
+  - attack.credential-access
+  - attack.t1110.001
+---
+title: Successful SSH Authentication
+id: 93879fb0-b900-4bed-ab36-7f07cdff4ab3
+name: ssh_login_success
+status: experimental
+description: Detects one successful password or public-key SSH authentication event.
+author: Aleky
+date: 2026-07-13
+modified: 2026-07-22
+references:
+  - https://attack.mitre.org/techniques/T1110/001/
+logsource:
+  product: linux
+  service: sshd
+detection:
+  selection_successful_password:
+    message|contains: 'Accepted password'
+  selection_successful_key:
+    message|contains: 'Accepted publickey'
+  filter_lab_noise:
+    source.ip:
+      - '127.0.0.1'
+      - '::1'
+  condition: (selection_successful_password or selection_successful_key) and not filter_lab_noise
+fields:
+  - '@timestamp'
+  - host.name
+  - user.name
+  - source.ip
+  - source.port
+  - message
+level: low
+tags:
+  - attack.credential-access
+  - attack.t1110.001
+---
+title: Successful SSH Login After Repeated Failures
+id: 403f2f6b-9604-4658-b248-8fc327470f04
+name: ssh_success_after_failures
+status: experimental
+description: Detects a successful SSH login after a threshold of failures from the same source IP within five minutes.
+author: Aleky
+date: 2026-07-13
+modified: 2026-07-22
+correlation:
+  type: temporal_ordered
+  rules:
+    - ssh_failure_threshold
+    - ssh_login_success
+  group-by:
+    - source.ip
+  timespan: 5m
+falsepositives:
+  - A legitimate user mistyping a password several times before logging in.
+  - A helpdesk-assisted password reset followed by a valid login.
+  - An administrator testing access to the lab host.
+level: high
+tags:
+  - attack.credential-access
+  - attack.t1110.001

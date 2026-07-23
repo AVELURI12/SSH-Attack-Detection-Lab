@@ -1,0 +1,2 @@
+2026-07-21T01:18:32.951064+00:00 ubuntu-target sudo: pam_unix(sudo:session): session opened for user root(uid=0) by labuser(uid=1000)
+2026-07-21T01:18:32.953932+00:00 ubuntu-target sudo: labuser : TTY=/dev/pts/0 ; PWD=/home/labuser ; USER=root ; COMMAND=/usr/bin/bash

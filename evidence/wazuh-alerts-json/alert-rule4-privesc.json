@@ -1,0 +1,76 @@
+{
+  "_index": "wazuh-alerts-4.x-2026.07.21",
+  "_id": "xXFAgp8BQvX0-v_R9ct4",
+  "_score": null,
+  "_source": {
+    "predecoder": {
+      "hostname": "ubuntu-target",
+      "program_name": "sudo",
+      "timestamp": "Jul 21 01:18:32"
+    },
+    "input": {
+      "type": "log"
+    },
+    "agent": {
+      "ip": "192.168.220.20",
+      "name": "ubuntu-target",
+      "id": "002"
+    },
+    "manager": {
+      "name": "wazuh.manager"
+    },
+    "data": {
+      "srcuser": "labuser",
+      "dstuser": "root",
+      "tty": "/dev/pts/0",
+      "pwd": "/home/labuser",
+      "command": "/usr/bin/bash"
+    },
+    "rule": {
+      "firedtimes": 2,
+      "mail": false,
+      "level": 10,
+      "description": "Detection Lab: Suspicious sudo command executed",
+      "groups": [
+        "detection_lab",
+        "linux",
+        "sudo",
+        "privilege_escalation",
+        "detection_lab_sudo_privilege_escalation",
+        "privilege_escalation"
+      ],
+      "mitre": {
+        "technique": [
+          "Abuse Elevation Control Mechanism",
+          "Sudo and Sudo Caching"
+        ],
+        "id": [
+          "T1548",
+          "T1548.003"
+        ],
+        "tactic": [
+          "Privilege Escalation",
+          "Defense Evasion"
+        ]
+      },
+      "id": "100120"
+    },
+    "location": "journald",
+    "decoder": {
+      "parent": "sudo",
+      "name": "sudo",
+      "ftscomment": "First time user executed the sudo command"
+    },
+    "id": "1784596714.37471",
+    "full_log": "Jul 21 01:18:32 ubuntu-target sudo[2769]: labuser : TTY=/dev/pts/0 ; PWD=/home/labuser ; USER=root ; COMMAND=/usr/bin/bash",
+    "timestamp": "2026-07-21T01:18:34.667+0000"
+  },
+  "fields": {
+    "timestamp": [
+      "2026-07-21T01:18:34.667Z"
+    ]
+  },
+  "sort": [
+    1784596714667
+  ]
+}

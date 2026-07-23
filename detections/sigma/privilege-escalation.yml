@@ -1,0 +1,46 @@
+title: Suspicious Sudo Shell Execution
+id: 9448f040-36ff-4941-9505-05225a902ea3
+status: experimental
+description: Detects sudo commands that start an interactive root shell on a Linux host.
+author: Aleky
+date: 2026-07-13
+modified: 2026-07-22
+references:
+  - https://attack.mitre.org/techniques/T1548/
+  - https://attack.mitre.org/techniques/T1548/003/
+logsource:
+  product: linux
+detection:
+  selection_sudo_shell_message:
+    message|contains:
+      - 'COMMAND=/bin/bash'
+      - 'COMMAND=/usr/bin/bash'
+      - 'COMMAND=/bin/sh'
+      - 'COMMAND=/usr/bin/sh'
+      - 'COMMAND=/bin/su'
+      - 'COMMAND=/usr/bin/su'
+  selection_sudo_shell_process:
+    process.command_line|contains:
+      - 'sudo /bin/bash'
+      - 'sudo /usr/bin/bash'
+      - 'sudo /bin/sh'
+      - 'sudo /usr/bin/sh'
+      - 'sudo /bin/su'
+      - 'sudo /usr/bin/su'
+  condition: selection_sudo_shell_message or selection_sudo_shell_process
+fields:
+  - '@timestamp'
+  - host.name
+  - user.name
+  - process.name
+  - process.command_line
+  - message
+falsepositives:
+  - Authorized administrators opening a root shell for maintenance.
+  - Approved troubleshooting performed through sudo.
+level: high
+tags:
+  - attack.privilege-escalation
+  - attack.defense-evasion
+  - attack.t1548
+  - attack.t1548.003

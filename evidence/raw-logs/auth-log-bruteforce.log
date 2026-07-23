@@ -1,0 +1,8 @@
+2026-07-21T01:17:36.681429+00:00 ubuntu-target sshd-session[2609]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.220.10  user=labuser
+2026-07-21T01:17:39.033251+00:00 ubuntu-target sshd-session[2609]: Failed password for labuser from 192.168.220.10 port 32832 ssh2
+2026-07-21T01:17:42.513618+00:00 ubuntu-target sshd-session[2609]: Failed password for labuser from 192.168.220.10 port 32832 ssh2
+2026-07-21T01:17:45.389702+00:00 ubuntu-target sshd-session[2609]: Failed password for labuser from 192.168.220.10 port 32832 ssh2
+2026-07-21T01:17:45.928940+00:00 ubuntu-target sshd-session[2609]: PAM 2 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.220.10  user=labuser
+2026-07-21T01:17:48.198781+00:00 ubuntu-target sshd-session[2614]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.220.10  user=labuser
+2026-07-21T01:17:50.298309+00:00 ubuntu-target sshd-session[2614]: Failed password for labuser from 192.168.220.10 port 52396 ssh2
+2026-07-21T01:17:52.969432+00:00 ubuntu-target sshd-session[2614]: Failed password for labuser from 192.168.220.10 port 52396 ssh2

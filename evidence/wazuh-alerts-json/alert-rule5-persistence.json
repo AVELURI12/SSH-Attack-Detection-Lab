@@ -1,0 +1,66 @@
+{
+  "_index": "wazuh-alerts-4.x-2026.07.21",
+  "_id": "yHFBgp8BQvX0-v_RS8tN",
+  "_score": null,
+  "_source": {
+    "predecoder": {
+      "hostname": "ubuntu-target",
+      "program_name": "crontab",
+      "timestamp": "Jul 21 01:19:02"
+    },
+    "input": {
+      "type": "log"
+    },
+    "agent": {
+      "ip": "192.168.220.20",
+      "name": "ubuntu-target",
+      "id": "002"
+    },
+    "manager": {
+      "name": "wazuh.manager"
+    },
+    "rule": {
+      "firedtimes": 1,
+      "mail": false,
+      "level": 10,
+      "description": "Detection Lab: Cron persistence modified",
+      "groups": [
+        "detection_lab",
+        "linux",
+        "cron",
+        "persistence",
+        "detection_lab_cron_persistence",
+        "persistence"
+      ],
+      "mitre": {
+        "technique": [
+          "Scheduled Task/Job",
+          "Cron"
+        ],
+        "id": [
+          "T1053",
+          "T1053.003"
+        ],
+        "tactic": [
+          "Execution",
+          "Persistence",
+          "Privilege Escalation"
+        ]
+      },
+      "id": "100130"
+    },
+    "location": "journald",
+    "decoder": {},
+    "id": "1784596742.38534",
+    "full_log": "Jul 21 01:19:02 ubuntu-target crontab[2788]: (labuser) REPLACE (labuser)",
+    "timestamp": "2026-07-21T01:19:02.682+0000"
+  },
+  "fields": {
+    "timestamp": [
+      "2026-07-21T01:19:02.682Z"
+    ]
+  },
+  "sort": [
+    1784596742682
+  ]
+}
