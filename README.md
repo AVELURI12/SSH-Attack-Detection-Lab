@@ -4,8 +4,6 @@ This project demonstrates an end-to-end Linux attack and detection workflow in a
 
 ## Scope
 
-Version 1 covers a Linux-only attack and detection workflow:
-
 - SSH brute force followed by successful access
 - Post-login discovery testing, retained as a documented telemetry gap
 - Controlled sudo privilege escalation and cron modification
