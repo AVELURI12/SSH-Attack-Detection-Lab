@@ -7,7 +7,7 @@ This project demonstrates an end-to-end Linux attack and detection workflow in a
 - SSH brute force followed by successful access
 - Post-login discovery testing, retained as a documented telemetry gap
 - Controlled sudo privilege escalation and cron modification
-- Sigma rules mapped to MITRE ATT&CK, validated through Wazuh alerts and incident reporting
+- Draft Sigma rules mapped to MITRE ATT&CK, alongside tested Wazuh implementations and captured alert evidence
 
 ## Architecture
 
@@ -55,7 +55,7 @@ The deployable rules are in [detections/wazuh/local_rules.xml](detections/wazuh/
 2. Authenticate successfully from the same source IP using the lab account.
 3. Run identity and host discovery commands in the SSH session.
 4. Execute the controlled sudo privilege-escalation test.
-5. Create a harmless test file in `/etc/cron.d/` to generate persistence telemetry.
+5. Modify the lab user's crontab with a harmless comment to generate cron-change telemetry.
 6. Export the relevant raw events and representative Wazuh alert JSON.
 7. Remove the test persistence artifact and document cleanup.
 
